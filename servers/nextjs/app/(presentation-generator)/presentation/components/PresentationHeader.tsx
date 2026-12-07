@@ -622,15 +622,21 @@ const PresentationHeader = ({
               <span>Back</span>
             </button>
           </ToolTip>
-          <div
+          <button
+            type="button"
             onClick={() => {
               router.push("/upload");
             }}
-            className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-sm cursor-pointer shadow-xs shrink-0"
+            className="w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer shrink-0 hover:scale-105 transition-transform"
             title="AuraAI Studio"
+            aria-label="AuraAI Studio"
           >
-            A
-          </div>
+            <img
+              src="/aura-ai-icon.svg"
+              alt="AuraAI"
+              className="w-9 h-9 object-contain"
+            />
+          </button>
           {presentationData && !isStreaming && !isEditingTitle ? (
             <ToolTip content="Rename presentation">{titleBlock}</ToolTip>
           ) : (
@@ -772,7 +778,7 @@ const PresentationHeader = ({
               aria-expanded={shortcutsDialogOpen}
               aria-keyshortcuts="?"
               data-testid="keyboard-shortcuts-btn"
-              className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-full border border-[#EDECEC] bg-[#F6F6F9] text-[#101323] transition-colors hover:border-[#D8D3FE] hover:bg-[#F0EDFF] hover:text-[#6847F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A5AF8] focus-visible:ring-offset-2"
+              className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-full border border-[#EDECEC] bg-[#F6F6F9] text-[#101323] transition-colors hover:border-[#D8D3FE] hover:bg-[#F0EDFF] hover:text-[#6847F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
               onClick={() => setShortcutsDialogOpen(true)}
             >
               <Keyboard

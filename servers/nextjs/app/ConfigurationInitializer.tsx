@@ -14,37 +14,13 @@ import {
   isBackendConnectionError,
 } from '@/utils/api';
 import { notify } from '@/components/ui/sonner';
-import { PRESENTON_SPLASH_MIN_DURATION_MS } from '@/components/ui/presenton-splash-loader';
+import {
+  PRESENTON_SPLASH_MIN_DURATION_MS,
+  PresentonSplashLoader,
+} from '@/components/ui/presenton-splash-loader';
 
 function ConfigurationLoadingScreen() {
-  return (
-    <main
-      aria-busy="true"
-      className="fixed inset-0 z-[2147483000] flex items-center justify-center overflow-hidden bg-white"
-      role="status"
-    >
-      <div className="flex flex-col items-center gap-7 whitespace-nowrap text-center">
-        <div aria-hidden="true" className="configuration-loader" />
-        <p className="font-syne text-[18px] font-normal leading-normal tracking-[-0.54px] text-[#191919]">
-          Loading AURAai Studio...
-        </p>
-      </div>
-
-      {/* <div className="absolute left-1/2 top-[calc(50%+123.47px)] flex h-[42px] w-[352px] max-w-[calc(100%-32px)] -translate-x-1/2 items-center gap-1 rounded-md bg-[#F5F8FF] px-[14px]">
-        <Image
-          alt=""
-          aria-hidden="true"
-          className="h-[14px] w-[14px] shrink-0"
-          height={14}
-          src="/figma-assets/configuration-status-icon.svg"
-          width={14}
-        />
-        <p className="whitespace-nowrap font-manrope text-[14px] font-medium leading-normal tracking-[0.3px] text-[#6172F3]">
-          Checking &amp; configuring application assets.
-        </p>
-      </div> */}
-    </main>
-  );
+  return <PresentonSplashLoader message="Loading AuraAI Studio" />;
 }
 
 export function ConfigurationInitializer({ children }: { children: React.ReactNode }) {
@@ -140,7 +116,7 @@ export function ConfigurationInitializer({ children }: { children: React.ReactNo
           dispatch(setLLMConfig({ ...config, LLM: '' }));
           notify.warning(
             "Provider setup required",
-            "Presenton Cloud is disconnected. Choose a text provider to continue.",
+            "AuraAI Cloud is disconnected. Choose a text provider to continue.",
             { id: "provider-setup-required" }
           );
           router.replace('/');
@@ -155,7 +131,7 @@ export function ConfigurationInitializer({ children }: { children: React.ReactNo
           );
         } else if (!cancelled && selectedProvider === 'presenton') {
           notify.error(
-            "Could not verify Presenton Cloud",
+            "Could not verify AuraAI Cloud",
             "Your current page has been kept open. Try again after checking the backend service.",
             { id: "presenton-status-unavailable" }
           );
@@ -285,7 +261,7 @@ export function ConfigurationInitializer({ children }: { children: React.ReactNo
           console.error('Failed to fetch Presenton cloud status:', error);
           const backendUnavailable = isBackendConnectionError(error);
           notify.error(
-            backendUnavailable ? "Cannot reach backend" : "Could not verify Presenton Cloud",
+            backendUnavailable ? "Cannot reach backend" : "Could not verify AuraAI Cloud",
             backendUnavailable
               ? error.message
               : "Your current page has been kept open. Refresh after checking the backend service.",

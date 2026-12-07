@@ -45,7 +45,7 @@ function ChoiceCard({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="group flex min-h-44 flex-col items-start rounded-2xl border border-[#E5E7EB] bg-white p-5 text-left outline-none transition hover:-translate-y-0.5 hover:border-[#7A5AF8] hover:shadow-[0_16px_36px_rgba(34,31,54,0.10)] focus-visible:border-[#7A5AF8] focus-visible:ring-2 focus-visible:ring-[#7A5AF8]/30 disabled:cursor-wait disabled:opacity-60"
+      className="group flex min-h-44 flex-col items-start rounded-2xl border border-[#E5E7EB] bg-white p-5 text-left outline-none transition hover:-translate-y-0.5 hover:border-[#2563EB] hover:shadow-[0_16px_36px_rgba(34,31,54,0.10)] focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 disabled:cursor-wait disabled:opacity-60"
     >
       <span className="mb-6 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0EDFF] text-[#6847F4] transition-colors group-hover:bg-[#E8E2FF]">
         {icon}

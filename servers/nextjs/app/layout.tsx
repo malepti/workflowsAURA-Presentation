@@ -8,6 +8,10 @@ import { Toaster } from "@/components/ui/sonner";
 import TailwindBrowserRuntime from "@/components/runtime/TailwindBrowserRuntime";
 export const metadata: Metadata = {
   title: "AURAai - AI Presentation Studio",
+  icons: {
+    icon: "/aura-ai-icon.svg",
+    apple: "/aura-ai-icon.png",
+  },
   description:
     "Autonomous AI presentation and document studio with custom layouts, multi-model support (Ollama, Gemini, OpenAI), and PDF/PPTX export.",
   keywords: [

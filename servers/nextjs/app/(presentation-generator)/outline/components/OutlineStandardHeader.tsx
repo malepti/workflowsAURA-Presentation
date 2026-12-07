@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
@@ -19,11 +18,13 @@ const OutlineStandardHeader = ({
         <Link
           href="/upload"
           aria-label="Go to generator"
-          className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A5AF8]/30"
+          className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/30"
         >
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-xs shadow-xs">
-            A
-          </div>
+          <img
+            src="/aura-ai-icon.svg"
+            alt="AuraAI"
+            className="w-8 h-8 object-contain"
+          />
         </Link>
         <h1 className="truncate text-base font-medium tracking-[0.16px] text-[#101323]">
           {title}
@@ -33,7 +34,7 @@ const OutlineStandardHeader = ({
       <button
         type="button"
         onClick={onBack}
-        className="flex shrink-0 items-center gap-2 text-xs font-semibold uppercase tracking-[0.96px] text-[#333333] transition-colors hover:text-[#7A5AF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A5AF8]/30"
+        className="flex shrink-0 items-center gap-2 text-xs font-semibold uppercase tracking-[0.96px] text-[#333333] transition-colors hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/30"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Back

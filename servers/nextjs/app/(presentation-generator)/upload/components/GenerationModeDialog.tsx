@@ -35,13 +35,13 @@ export default function GenerationModeDialog({ open, onOpenChange, onSelect, ava
       <DialogContent hideDefaultClose overlayClassName="bg-black/30 backdrop-blur-none" className="max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[820px] gap-5 overflow-y-auto border-0 bg-transparent p-0 shadow-none sm:rounded-none">
         <DialogTitle className="sr-only">Choose a presentation mode</DialogTitle>
         <DialogDescription className="sr-only">Compare Standard and Smart previews, then select a mode. Hover or focus a card to pause the other preview.</DialogDescription>
-        <DialogClose aria-label="Close presentation modes" className="absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#666666] hover:bg-white focus-visible:ring-2 focus-visible:ring-[#7A5AF8]"><X className="h-4 w-4" /></DialogClose>
+        <DialogClose aria-label="Close presentation modes" className="absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#666666] hover:bg-white focus-visible:ring-2 focus-visible:ring-[#2563EB]"><X className="h-4 w-4" /></DialogClose>
         <div className="grid gap-5 md:grid-cols-2" onMouseLeave={() => setActiveMode(null)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setActiveMode(null); }}>
           {modes.map((mode) => {
             const dimmed = activeMode !== null && activeMode !== mode.id;
             const available = isGenerationModeAvailable(availableMode, mode.id);
             return (
-              <button key={mode.id} type="button" disabled={!available} aria-label={`Select ${mode.label}`} onMouseEnter={() => setActiveMode(mode.id)} onFocus={() => setActiveMode(mode.id)} onClick={() => { setActiveMode(null); onSelect(mode.id); onOpenChange(false); }} className={`overflow-hidden rounded-xl bg-white text-left transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A5AF8] disabled:cursor-not-allowed disabled:opacity-40 ${activeMode === mode.id ? "shadow-[0_4px_18px_rgba(0,0,0,0.37)]" : ""}`}>
+              <button key={mode.id} type="button" disabled={!available} aria-label={`Select ${mode.label}`} onMouseEnter={() => setActiveMode(mode.id)} onFocus={() => setActiveMode(mode.id)} onClick={() => { setActiveMode(null); onSelect(mode.id); onOpenChange(false); }} className={`overflow-hidden rounded-xl bg-white text-left transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] disabled:cursor-not-allowed disabled:opacity-40 ${activeMode === mode.id ? "shadow-[0_4px_18px_rgba(0,0,0,0.37)]" : ""}`}>
                 <div className={`transition-opacity ${dimmed ? "opacity-70" : "opacity-100"}`}>
                   <video ref={(element) => { videos.current[mode.id] = element; }} src={mode.video} autoPlay muted loop playsInline aria-label={`${mode.label} preview`} className="aspect-[4/3] w-full object-cover" />
                   <div className="space-y-[18px] p-[22px] font-manrope">

@@ -30,12 +30,14 @@ export default function GenerateHeader() {
     <header className="h-[60px] bg-white border-b border-[#EDEEEF]">
       <Wrapper className="flex h-full items-center justify-between gap-3 px-4 sm:px-8">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-xs">
-            A
-          </div>
+          <img
+            src="/aura-ai-icon.svg"
+            alt="AuraAI"
+            className="w-8 h-8 object-contain"
+          />
           <div>
-            <span className="font-bold text-slate-900 text-sm tracking-tight">AURAai Slide Studio</span>
-            <span className="ml-2 px-2 py-0.5 text-[10px] font-bold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+            <span className="font-bold text-sm tracking-tight bg-gradient-to-r from-blue-700 via-blue-600 to-rose-500 bg-clip-text text-transparent">AuraAI Slide Studio</span>
+            <span className="ml-2 px-2 py-0.5 text-[10px] font-bold rounded-full bg-blue-50 text-blue-700 border border-blue-200">
               Autonomous Engine
             </span>
           </div>
@@ -44,10 +46,10 @@ export default function GenerateHeader() {
         <div className="flex items-center gap-2.5">
           <Link
             href="/dashboard"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100/70 text-xs font-semibold text-indigo-700 shadow-2xs transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100/70 text-xs font-semibold text-blue-700 shadow-2xs transition-all"
             title="View saved presentations"
           >
-            <FolderOpen className="w-3.5 h-3.5 text-indigo-600" />
+            <FolderOpen className="w-3.5 h-3.5 text-blue-600" />
             <span>My Presentations</span>
           </Link>
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#EDEEEF] bg-slate-50 text-xs font-medium text-slate-700">

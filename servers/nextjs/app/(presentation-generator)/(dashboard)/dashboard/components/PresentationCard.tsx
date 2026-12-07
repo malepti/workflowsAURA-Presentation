@@ -156,7 +156,7 @@ export const PresentationCard = ({
 
           {isUnsupported ? (
             <div className="flex flex-col items-center gap-2 px-5 text-center text-[#666666]">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F4F3FF] text-[#7A5AF8]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EFF6FF] text-[#2563EB]">
                 <Archive className="h-[18px] w-[18px]" aria-hidden="true" />
               </span>
               <p className="text-xs font-medium">Preview unavailable</p>

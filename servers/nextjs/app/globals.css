@@ -29,6 +29,23 @@ body {
   font-family: var(--font-manrope), var(--font-syne), sans-serif;
 }
 
+html {
+  font-size: clamp(13px, 11.5px + 0.25vw, 16px);
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
@@ -709,17 +726,17 @@ thead {
   aspect-ratio: 2;
   --_g-left: no-repeat radial-gradient(
     circle closest-side,
-    rgb(122 90 248 / 20%) 90%,
+    rgb(37 99 235 / 20%) 90%,
     transparent
   );
   --_g-center: no-repeat radial-gradient(
     circle closest-side,
-    rgb(122 90 248 / 60%) 90%,
+    rgb(37 99 235 / 60%) 90%,
     transparent
   );
   --_g-right: no-repeat radial-gradient(
     circle closest-side,
-    #7a5af8 90%,
+    #2563EB 90%,
     transparent
   );
   background:

@@ -121,11 +121,11 @@ export const TemplateListCard = memo(function TemplateListCard({
       className={cn(
         "group relative overflow-hidden border bg-white shadow-none outline-none transition-all duration-200",
         selectionPage ? "rounded-[12px]" : "rounded-[22px]",
-        "cursor-pointer hover:-translate-y-1 hover:border-[#7A5AF8] hover:ring-2 hover:ring-[#7A5AF8]/20 hover:shadow-[0_18px_40px_rgba(34,31,54,0.12)] focus-visible:-translate-y-1 focus-visible:border-[#7A5AF8] focus-visible:ring-2 focus-visible:ring-[#7A5AF8]/30 focus-visible:shadow-[0_18px_40px_rgba(34,31,54,0.12)]",
+        "cursor-pointer hover:-translate-y-1 hover:border-[#2563EB] hover:ring-2 hover:ring-[#2563EB]/20 hover:shadow-[0_18px_40px_rgba(34,31,54,0.12)] focus-visible:-translate-y-1 focus-visible:border-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 focus-visible:shadow-[0_18px_40px_rgba(34,31,54,0.12)]",
         isSelected
           ? cn(
-              "ring-2 ring-[#7A5AF8]/25 shadow-[0_14px_34px_rgba(34,31,54,0.12)]",
-              selectionPage ? "!border-0" : "border-[#7A5AF8]"
+              "ring-2 ring-[#2563EB]/25 shadow-[0_14px_34px_rgba(34,31,54,0.12)]",
+              selectionPage ? "!border-0" : "border-[#2563EB]"
             )
           : selectionPage
             ? "!border-0 !shadow-[inset_0_0_0_1px_#EDEEEF]"
@@ -136,12 +136,12 @@ export const TemplateListCard = memo(function TemplateListCard({
     >
       <div
         className={cn(
-          "pointer-events-none absolute inset-0 z-30 bg-[#7A5AF8]/[0.04] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100",
+          "pointer-events-none absolute inset-0 z-30 bg-[#2563EB]/[0.04] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100",
           selectionPage ? "rounded-[12px]" : "rounded-[22px]"
         )}
       />
       {isSelected && (
-        <span className="absolute right-4 top-3.5 z-50 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#7A5AF8] text-white shadow-sm">
+        <span className="absolute right-4 top-3.5 z-50 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#2563EB] text-white shadow-sm">
           <CheckCircle2 className="h-4 w-4" />
         </span>
       )}
@@ -212,7 +212,7 @@ export const TemplateListCard = memo(function TemplateListCard({
               "shrink-0",
               selectionPage
                 ? "h-5 w-5 text-[#808080]"
-                : "h-4 w-4 text-gray-400 transition-colors group-hover:text-purple-600"
+                : "h-4 w-4 text-gray-400 transition-colors group-hover:text-blue-600"
             )}
           />
         )}
@@ -283,19 +283,19 @@ export const ProcessingTemplateListCard = memo(
           <div
             className={cn(
               "absolute right-8 top-8 z-30 inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/90 px-2.5 py-1.5 text-xs font-bold shadow-sm backdrop-blur",
-              failed ? "text-red-600" : "text-[#5146E5]"
+              failed ? "text-red-600" : "text-[#2563EB]"
             )}
           >
             {failed ? (
               <AlertCircle className="h-3.5 w-3.5" />
             ) : (
-              <span className="h-1.5 w-1.5 rounded-full bg-[#7A5AF8]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
             )}
             {failed ? "Failed" : `${progressPercent}%`}
           </div>
           <div className="absolute inset-x-5 bottom-5 z-30 h-1.5 overflow-hidden rounded-full bg-white/70">
             <div
-              className="h-full rounded-full bg-[#5146E5] transition-[width] duration-500 ease-out"
+              className="h-full rounded-full bg-[#2563EB] transition-[width] duration-500 ease-out"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -319,7 +319,7 @@ export const ProcessingTemplateListCard = memo(
               type="button"
               disabled={retrying}
               onClick={onRetry}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#5146E5] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#4338CA] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#2563EB] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#4338CA] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {retrying ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -381,21 +381,21 @@ export function TemplateTabSwitcher({
       <div role="group" aria-label="Template type" data-selection={tab === "custom" ? "1" : "0"} className="motion-segments flex h-9 w-[180px] shrink-0 items-center rounded-lg border border-[#EDEEEF] bg-white p-[3px] font-manrope">
         <span aria-hidden="true" className="motion-segment-indicator rounded-lg bg-[#F6F6F9]" />
         {([{ value: "default", label: "Built-In" }, { value: "custom", label: "Custom" }] as const).map((item) => (
-          <button key={item.value} type="button" aria-pressed={tab === item.value} onClick={() => onTabChange(item.value)} className={cn("flex h-7 flex-1 items-center justify-center rounded-lg text-[13px] font-medium leading-6 text-[#191919] outline-none focus-visible:ring-2 focus-visible:ring-[#7A5AF8]/30", tab !== item.value && "hover:bg-[#F9FAFB]")}>{item.label}</button>
+          <button key={item.value} type="button" aria-pressed={tab === item.value} onClick={() => onTabChange(item.value)} className={cn("flex h-7 flex-1 items-center justify-center rounded-lg text-[13px] font-medium leading-6 text-[#191919] outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/30", tab !== item.value && "hover:bg-[#F9FAFB]")}>{item.label}</button>
         ))}
       </div>
     );
   }
   return (
     <div role="group" aria-label="Template type" data-selection={tab === "default" ? "1" : "0"} className="motion-segments grid w-fit grid-cols-2 items-center rounded-[40px] border border-[#EDEEEF] bg-white p-1 [--motion-segment-inset:4px] [--motion-segment-inset-y:4px]">
-      <span aria-hidden="true" className="motion-segment-indicator rounded-[70px] bg-[#F4F3FF]" />
+      <span aria-hidden="true" className="motion-segment-indicator rounded-[70px] bg-[#EFF6FF]" />
       <button
         type="button"
         aria-pressed={tab === "custom"}
         className="px-5 py-2 text-xs font-medium text-[#3A3A3A] rounded-[70px]"
         onClick={() => onTabChange("custom")}
         style={{
-          color: tab === "custom" ? "#5146E5" : "#3A3A3A",
+          color: tab === "custom" ? "#2563EB" : "#3A3A3A",
         }}
       >
         Custom
@@ -417,7 +417,7 @@ export function TemplateTabSwitcher({
         className="px-5 py-2 text-xs font-medium text-[#3A3A3A] rounded-[70px]"
         onClick={() => onTabChange("default")}
         style={{
-          color: tab === "default" ? "#5146E5" : "#3A3A3A",
+          color: tab === "default" ? "#2563EB" : "#3A3A3A",
         }}
       >
         Built-in

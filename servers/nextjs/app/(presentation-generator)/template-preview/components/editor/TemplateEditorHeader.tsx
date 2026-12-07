@@ -85,15 +85,17 @@ export function TemplateEditorHeader({
     <header className="flex h-[68px] shrink-0 items-center justify-between border-b border-[#EDEEEF] bg-white">
       <div className="flex h-full min-w-0 flex-1 items-center gap-[12px] px-5 text-left sm:w-[347px] sm:flex-none sm:px-[24px]">
         <button onClick={onBack} aria-label="Dashboard" type="button">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-base shadow-sm">
-            A
-          </div>
+          <img
+            src="/aura-ai-icon.svg"
+            alt="AuraAI"
+            className="w-10 h-10 object-contain"
+          />
         </button>
         <label
           className={cn(
             "group flex h-[38px] min-w-0 flex-1 items-center gap-[8px] rounded-[10px] border border-transparent px-[9px] transition-colors sm:max-w-[255px]",
             canEdit
-              ? "cursor-text hover:border-[#EDEEEF] hover:bg-[#FAFAFB] focus-within:border-[#B99CFF] focus-within:bg-white focus-within:shadow-[0_0_0_3px_rgba(124,81,248,0.10)]"
+              ? "cursor-text hover:border-[#EDEEEF] hover:bg-[#FAFAFB] focus-within:border-[#93C5FD] focus-within:bg-white focus-within:shadow-[0_0_0_3px_rgba(37,99,235,0.12)]"
               : "cursor-default",
           )}
           title={canEdit ? "Edit template name" : "Default template"}
@@ -135,7 +137,7 @@ export function TemplateEditorHeader({
           {canEdit ? (
             <Edit3
               aria-hidden="true"
-              className="h-[15px] w-[15px] shrink-0 text-[#9B9B9B] transition-colors group-hover:text-[#7C51F8] group-focus-within:text-[#7C51F8]"
+              className="h-[15px] w-[15px] shrink-0 text-[#9B9B9B] transition-colors group-hover:text-[#2563EB] group-focus-within:text-[#2563EB]"
             />
           ) : null}
         </label>
@@ -196,7 +198,7 @@ export function TemplateEditorHeader({
             onClick={onClone}
             disabled={isCloning}
             aria-busy={isCloning}
-            className="shrink-0 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C51F8]"
+            className="shrink-0 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
           >
             {isCloning ? "Copying…" : "Copy to custom"}
             {isCloning ? (

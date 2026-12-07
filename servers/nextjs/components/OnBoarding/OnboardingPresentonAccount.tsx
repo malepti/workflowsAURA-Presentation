@@ -125,7 +125,7 @@ export default function OnboardingPresentonAccount({
     approvalWindowRef.current = approvalWindow;
     if (approvalWindow) {
       approvalWindow.opener = null;
-      approvalWindow.document.title = "Connecting to Presenton…";
+      approvalWindow.document.title = "Connecting to AuraAI…";
     }
 
     try {
@@ -138,15 +138,15 @@ export default function OnboardingPresentonAccount({
           body: JSON.stringify({
             device_name:
               variant === "settings"
-                ? "Presenton settings"
-                : "Presenton onboarding",
+                ? "AuraAI Slide Studio settings"
+                : "AuraAI Slide Studio onboarding",
           }),
         },
       );
       const payload: unknown = await response.json().catch(() => ({}));
       if (!response.ok || !payload || typeof payload !== "object") {
         throw new Error(
-          getErrorMessage(payload, "Could not start Presenton authorization."),
+          getErrorMessage(payload, "Could not start AuraAI authorization."),
         );
       }
 
@@ -174,7 +174,7 @@ export default function OnboardingPresentonAccount({
     } catch (error) {
       approvalWindow?.close();
       notify.error(
-        "Could not connect Presenton",
+        "Could not connect AuraAI Cloud",
         error instanceof Error ? error.message : "Please try again.",
       );
     } finally {
@@ -200,7 +200,7 @@ export default function OnboardingPresentonAccount({
       const payload: unknown = await response.json().catch(() => ({}));
       if (!response.ok) {
         throw new Error(
-          getErrorMessage(payload, "Could not disconnect Presenton."),
+          getErrorMessage(payload, "Could not disconnect AuraAI Cloud."),
         );
       }
 
@@ -215,7 +215,7 @@ export default function OnboardingPresentonAccount({
       await loadStatus();
       await onDisconnect?.();
       notify.success(
-        "Presenton Cloud disconnected",
+        "AuraAI Cloud disconnected",
         variant === "settings"
           ? "Choose a text provider and save the configuration to continue."
           : "The global provider has been disconnected from this workspace.",
@@ -225,7 +225,7 @@ export default function OnboardingPresentonAccount({
         "Sign-out failed",
         error instanceof Error
           ? error.message
-          : "Could not disconnect from Presenton. Please try again.",
+          : "Could not disconnect from AuraAI Cloud. Please try again.",
       );
     } finally {
       setIsLoggingOut(false);
@@ -236,7 +236,7 @@ export default function OnboardingPresentonAccount({
     if (!flow) return;
     try {
       await navigator.clipboard.writeText(flow.userCode);
-      notify.success("Code copied", "Paste it in the Presenton approval page.");
+      notify.success("Code copied", "Paste it in the AuraAI approval page.");
     } catch {
       notify.error("Could not copy code", "Select and copy the code manually.");
     }
@@ -250,7 +250,7 @@ export default function OnboardingPresentonAccount({
         setFlow(null);
         notify.error(
           "Authorization expired",
-          "Start again to connect your Presenton account.",
+          "Start again to connect your AuraAI account.",
         );
         return;
       }
@@ -282,7 +282,7 @@ export default function OnboardingPresentonAccount({
         }
         if (!response.ok) {
           throw new Error(
-            getErrorMessage(payload, "Could not connect Presenton Cloud."),
+            getErrorMessage(payload, "Could not connect AuraAI Cloud."),
           );
         }
 
@@ -297,8 +297,8 @@ export default function OnboardingPresentonAccount({
         approvalWindowRef.current = null;
         await loadStatus();
         notify.success(
-          "Presenton Cloud connected",
-          "Presenton is now available as a workspace provider.",
+          "AuraAI Cloud connected",
+          "AuraAI Cloud is now available as a workspace provider.",
         );
         if (variant === "onboarding") {
           await onContinueRef.current?.();
@@ -306,7 +306,7 @@ export default function OnboardingPresentonAccount({
       } catch (error) {
         setFlow(null);
         notify.error(
-          "Presenton connection failed",
+          "AuraAI connection failed",
           error instanceof Error ? error.message : "Please try again.",
         );
       }
@@ -318,7 +318,7 @@ export default function OnboardingPresentonAccount({
   if (isLoading) {
     return (
       <section
-        aria-label="Loading Presenton account connection"
+        aria-label="Loading AuraAI account connection"
         className="h-[82px] animate-pulse rounded-[12px] border border-[#EDEEEF] bg-[#FAFAFC]"
       />
     );
@@ -326,7 +326,7 @@ export default function OnboardingPresentonAccount({
 
   return (
       <section
-        aria-label="Presenton Cloud connection"
+        aria-label="AuraAI Cloud connection"
         className="relative isolate font-syne"
       >
         <div className="relative z-10 overflow-hidden rounded-[12px] border border-[#EDEEEF] bg-white">
@@ -354,7 +354,7 @@ export default function OnboardingPresentonAccount({
             <span className="min-w-0 flex-1">
               <span className="flex flex-wrap items-center gap-2">
                 <span className="text-[16px] font-medium leading-normal tracking-[-0.32px] text-[#191919]">
-                  Presenton Cloud
+                  AuraAI Cloud
                 </span>
                 {status.linked ? (
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#E9F8EF] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#238553]">
@@ -364,10 +364,10 @@ export default function OnboardingPresentonAccount({
               </span>
               <span className="mt-0.5 block truncate text-[14px] font-normal leading-normal text-[#4C4C4C]">
                 {status.linked
-                  ? status.email || "Presenton Cloud is ready for this workspace."
+                  ? status.email || "AuraAI Cloud is ready for this workspace."
                   : status.canManage
-                    ? "Use Presenton as provider for AI Presentations"
-                    : "A workspace administrator must connect Presenton Cloud."}
+                    ? "Use AuraAI Cloud as provider for AI Presentations"
+                    : "A workspace administrator must connect AuraAI Cloud."}
               </span>
             </span>
             {isStarting ? (
@@ -400,7 +400,7 @@ export default function OnboardingPresentonAccount({
                 <button
                   type="button"
                   onClick={() => void onContinue()}
-                  className="inline-flex h-9 items-center justify-center gap-2 rounded-full bg-[#7C51F8] px-4 text-[11px] font-semibold text-white transition hover:bg-[#6D46E6]"
+                  className="inline-flex h-9 items-center justify-center gap-2 rounded-full bg-[#2563EB] px-4 text-[11px] font-semibold text-white transition hover:bg-[#6D46E6]"
                 >
                   Continue with Presenton
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -438,7 +438,7 @@ export default function OnboardingPresentonAccount({
                 href={flow.verificationUri}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-end gap-0.5 text-[12px] font-normal leading-normal tracking-[-0.36px] text-[#7A5AF8] transition-colors hover:text-[#5F3BD0]"
+                className="inline-flex shrink-0 items-end gap-0.5 text-[12px] font-normal leading-normal tracking-[-0.36px] text-[#2563EB] transition-colors hover:text-[#5F3BD0]"
               >
                 Approval Page <ExternalLink className="h-3 w-3" />
               </a>
@@ -493,7 +493,7 @@ export default function OnboardingPresentonAccount({
               role="status"
               aria-live="polite"
             >
-              <Loader2 className="h-3.5 w-3.5 animate-spin text-[#7A5AF8]" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-[#2563EB]" />
               Waiting for authorization…
             </div>
           </div>

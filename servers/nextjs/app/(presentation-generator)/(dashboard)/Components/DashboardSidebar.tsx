@@ -40,11 +40,13 @@ const DashboardSidebar = ({
         >
             <div>
 
-                <Link href={`/dashboard`} className="flex flex-col items-center pb-6 border-b border-[#E1E1E5] gap-1.5" title="AURAai Dashboard">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-base shadow-sm mx-auto">
-                        A
-                    </div>
-                    <span className="text-[11px] font-bold text-slate-800 tracking-tight">AURAai</span>
+                <Link href={`/dashboard`} className="flex flex-col items-center pb-6 border-b border-[#E1E1E5] gap-1.5" title="AuraAI Dashboard">
+                    <img
+                        src="/aura-ai-icon.svg"
+                        alt="AuraAI"
+                        className="w-10 h-10 object-contain mx-auto"
+                    />
+                    <span className="text-[11px] font-bold tracking-tight bg-gradient-to-r from-blue-700 via-blue-600 to-rose-500 bg-clip-text text-transparent">AuraAI</span>
                 </Link>
                 <nav className="pt-6 font-syne" aria-label="Dashboard sections">
                     <div className="  space-y-6">
@@ -54,14 +56,14 @@ const DashboardSidebar = ({
                             prefetch={false}
                             href={`/dashboard`}
                             className={[
-                                "flex flex-col tex-center items-center gap-2  transition-colors",
-                                pathname === "/dashboard" ? "" : "ring-transparent",
+                                "flex flex-col text-center items-center gap-2 rounded-xl py-2 transition-colors",
+                                pathname === "/dashboard" ? "bg-[#DBEAFE] text-[#2563EB]" : "ring-transparent",
                             ].join(" ")}
                             aria-label="Dashboard"
                             title="Dashboard"
                         >
-                            <LayoutDashboard className={["h-4 w-4", pathname === "/dashboard" ? "text-[#5146E5]" : "text-slate-600"].join(" ")} />
-                            <span className="text-[11px] text-slate-800">Dashboard</span>
+                            <LayoutDashboard className={["h-4 w-4", pathname === "/dashboard" ? "text-[#2563EB]" : "text-slate-600"].join(" ")} />
+                            <span className={["text-[11px]", pathname === "/dashboard" ? "font-semibold text-[#2563EB]" : "text-slate-800"].join(" ")}>Dashboard</span>
                         </Link>
                         {showTemplates ? 
                         // <Link
@@ -75,7 +77,7 @@ const DashboardSidebar = ({
                         //     title="Templates"
                         // >
                         //     <div className="flex flex-col cursor-pointer tex-center items-center gap-2  transition-colors">
-                        //         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={`${pathname === "/templates" ? "#5146E5" : "#475569"}`} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="M4 14h6" /><path d="M4 2h10" /><rect x="4" y="18" width="16" height="4" rx="1" /><rect x="4" y="6" width="16" height="4" rx="1" /></svg>
+                        //         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={`${pathname === "/templates" ? "#2563EB" : "#475569"}`} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="M4 14h6" /><path d="M4 2h10" /><rect x="4" y="18" width="16" height="4" rx="1" /><rect x="4" y="6" width="16" height="4" rx="1" /></svg>
                         //         <span className="text-[11px] text-slate-800">Templates</span>
                         //     </div>
                         // </Link> 
@@ -97,7 +99,7 @@ const DashboardSidebar = ({
                             aria-label="Community"
                             title="Community"
                         >
-                            <UsersRound className={`h-4 w-4 ${pathname === "/community" ? "text-[#5146E5]" : "text-slate-600"}`} />
+                            <UsersRound className={`h-4 w-4 ${pathname === "/community" ? "text-[#2563EB]" : "text-slate-600"}`} />
                             <span className="text-[11px] text-slate-800">Community</span>
                         </Link> : null}
 

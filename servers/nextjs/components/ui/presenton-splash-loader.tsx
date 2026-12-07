@@ -1,6 +1,5 @@
 "use client";
 
-import { useLayoutEffect, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 interface PresentonSplashLoaderProps {
@@ -10,151 +9,64 @@ interface PresentonSplashLoaderProps {
 
 export const PRESENTON_SPLASH_MIN_DURATION_MS = 3000;
 
-const SPLASH_ANIMATION_MS = 2600;
-const SPLASH_MASK_SRC = "/AuraAI_Splash.svg";
-
-let splashSessionStartedAt: number | null = null;
-let splashMaskReadyPromise: Promise<void> | null = null;
-
-function markSplashSessionStart(): number {
-  if (splashSessionStartedAt === null) {
-    splashSessionStartedAt = Date.now();
-  }
-  return splashSessionStartedAt;
-}
-
-function getSplashAnimationDelayMs(): number {
-  const elapsed = Date.now() - markSplashSessionStart();
-  return -Math.min(elapsed, SPLASH_ANIMATION_MS);
-}
-
-function ensureSplashMaskReady(): Promise<void> {
-  if (typeof window === "undefined") {
-    return Promise.resolve();
-  }
-
-  if (!splashMaskReadyPromise) {
-    splashMaskReadyPromise = new Promise((resolve) => {
-      const img = new Image();
-      img.decoding = "async";
-      const finish = () => resolve();
-      img.onload = finish;
-      img.onerror = finish;
-      img.src = SPLASH_MASK_SRC;
-      if (img.complete) {
-        finish();
-      }
-    });
-  }
-
-  return splashMaskReadyPromise;
-}
-
 export function PresentonSplashLoader({
-  message = "Preparing your workspace",
+  message = "Loading AuraAI Studio",
   className,
 }: PresentonSplashLoaderProps) {
-  const [isWordmarkReady, setIsWordmarkReady] = useState(false);
-  const [animationDelayMs, setAnimationDelayMs] = useState(0);
-
-  useLayoutEffect(() => {
-    setAnimationDelayMs(getSplashAnimationDelayMs());
-
-    let cancelled = false;
-    void ensureSplashMaskReady().then(() => {
-      if (!cancelled) {
-        setIsWordmarkReady(true);
-      }
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const containerStyle: CSSProperties = {
-    position: "fixed",
-    inset: 0,
-    zIndex: 2147483000,
-    display: "flex",
-    minHeight: "100vh",
-    alignItems: "center",
-    justifyContent: "center",
-    overflow: "hidden",
-    background: "#ffffff",
-  };
-
-  const surfaceStyle: CSSProperties = {
-    position: "absolute",
-    top: "50%",
-    left: "50%",
-    width: "142vmax",
-    height: "142vmax",
-    borderRadius: "50%",
-    background: "#7a5af8",
-    transform: "translate3d(-50%, -50%, 0) scale(0.001)",
-    animation: `presenton-splash-surface-grow ${SPLASH_ANIMATION_MS}ms linear ${animationDelayMs}ms both`,
-    willChange: "transform",
-    backfaceVisibility: "hidden",
-  };
-
-  const wordmarkStyle: CSSProperties = {
-    position: "relative",
-    zIndex: 1,
-    transform: "translateZ(0)",
-    width: "min(56vw, 511.5px)",
-    aspectRatio: "1023 / 342",
-    visibility: isWordmarkReady ? "visible" : "hidden",
-  };
-
-  const wordmarkLayerStyle: CSSProperties = {
-    position: "absolute",
-    inset: 0,
-    maskImage: `url('${SPLASH_MASK_SRC}')`,
-    maskRepeat: "no-repeat",
-    maskPosition: "center",
-    maskSize: "contain",
-    WebkitMaskImage: `url('${SPLASH_MASK_SRC}')`,
-    WebkitMaskRepeat: "no-repeat",
-    WebkitMaskPosition: "center",
-    WebkitMaskSize: "contain",
-  };
-
   return (
     <main
       aria-busy="true"
       aria-label={message}
-      className={cn("presenton-splash-loader", className)}
+      className={cn(
+        "presenton-splash-loader fixed inset-0 z-[2147483000] flex flex-col items-center justify-center overflow-hidden bg-white select-none py-6 px-4",
+        className,
+      )}
       role="status"
-      style={containerStyle}
     >
-      <div
-        className="presenton-splash-surface"
-        aria-hidden="true"
-        style={surfaceStyle}
-      />
-      <div
-        className="presenton-splash-wordmark"
-        aria-hidden="true"
-        style={wordmarkStyle}
-      >
-        <span
-          className="presenton-splash-wordmark-layer presenton-splash-wordmark-base"
-          style={{
-            ...wordmarkLayerStyle,
-            background: "#7a5af8",
-          }}
-        />
-        <span
-          className="presenton-splash-wordmark-layer presenton-splash-wordmark-reveal"
-          style={{
-            ...wordmarkLayerStyle,
-            background: "#ffffff",
-            clipPath: "circle(0 at 50% 50%)",
-            animation: `presenton-splash-text-reveal ${SPLASH_ANIMATION_MS}ms linear ${animationDelayMs}ms both`,
-            willChange: "clip-path",
-          }}
-        />
+      {/* Orbital Logo Spinner */}
+      <div className="relative flex items-center justify-center">
+        {/* Glow Backdrop */}
+        <div className="absolute w-28 h-28 rounded-full bg-gradient-to-tr from-[#2563EB]/25 via-[#F43F5E]/20 to-[#3B82F6]/20 blur-2xl animate-pulse pointer-events-none" />
+
+        {/* Outer Rotating Orbital Ring */}
+        <div className="relative w-20 h-20 rounded-full border-2 border-transparent border-t-[#2563EB] border-r-[#F43F5E] animate-spin [animation-duration:2.5s] flex items-center justify-center">
+          <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#2563EB] shadow-[0_0_8px_#3b82f6]" />
+        </div>
+
+        {/* Middle Reverse Rotating Dashed Ring */}
+        <div className="absolute w-14 h-14 rounded-full border-2 border-dashed border-[#FB7185]/60 border-b-[#3B82F6] animate-spin [animation-duration:4s] [animation-direction:reverse] flex items-center justify-center">
+          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#F43F5E] shadow-[0_0_6px_#fb7185]" />
+        </div>
+
+        {/* Central AuraAI Orbital Constellation Emblem */}
+        <div className="absolute w-11 h-11 rounded-2xl bg-white/95 border border-[#BFDBFE] flex items-center justify-center shadow-lg shadow-blue-600/20 animate-pulse">
+          <img
+            src="/aura-ai-icon.svg"
+            alt="AuraAI"
+            className="w-8 h-8 object-contain"
+          />
+        </div>
+      </div>
+
+      {/* Branded AuraAI Slide Studio Title & Status */}
+      <div className="mt-5 flex flex-col items-center gap-1.5 text-center">
+        <div className="flex items-center gap-2">
+          <span className="text-base sm:text-lg font-black tracking-wider bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#F43F5E] bg-clip-text text-transparent">
+            AuraAI
+          </span>
+          <span className="text-xs font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#DBEAFE] text-[#2563EB] border border-[#BFDBFE] tracking-wider">
+            SLIDE STUDIO
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+          <span>{message}</span>
+          <span className="inline-flex gap-1 items-center">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-bounce [animation-delay:0ms]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] animate-bounce [animation-delay:150ms]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#F43F5E] animate-bounce [animation-delay:300ms]" />
+          </span>
+        </div>
       </div>
     </main>
   );
